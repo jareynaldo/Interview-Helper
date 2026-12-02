@@ -1,0 +1,7 @@
+[
+  {"text": "Tell me about yourself.", "type": "general"},
+  {"text": "Tell me about a time you faced a difficult problem on a team. What did you do?", "type": "behavioral"},
+  {"text": "Describe a project you are proud of and the result it had.", "type": "behavioral"},
+  {"text": "Tell me about a time you made a mistake and how you handled it.", "type": "behavioral"},
+  {"text": "Why do you want this position?", "type": "general"}
+]

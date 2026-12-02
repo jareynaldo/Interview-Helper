@@ -1,0 +1,104 @@
+{
+  "_comment": "Expert rules for the interview coach. Edit thresholds here, not in code. Quality rules (Q*) run first; if a medium is unreliable, rules that depend on it are skipped. Rule R11 shows forward chaining: it fires on flags raised by R1 and R9.",
+  "rules": [
+    {
+      "id": "Q1", "type": "quality", "source": "video",
+      "if": {"fact": "face_visible_pct", "op": "<", "value": 50},
+      "then": "unreliable_video",
+      "message": "Face was not visible in enough frames, so body language was not scored."
+    },
+    {
+      "id": "Q2", "type": "quality", "source": "audio",
+      "if": {"fact": "mean_volume_db", "op": "<", "value": -45},
+      "then": "unreliable_audio",
+      "message": "Microphone level was too low, so vocal delivery was not scored."
+    },
+    {
+      "id": "Q3", "type": "quality", "source": "transcript",
+      "if": {"fact": "transcript_confidence", "op": "<", "value": 0.6},
+      "then": "unreliable_transcript",
+      "message": "Transcript confidence was too low, so answer structure was not scored."
+    },
+
+    {
+      "id": "R1", "source": "transcript", "category": "vocal", "penalty": 15,
+      "if": {"fact": "speaking_rate_wpm", "op": ">", "value": 160},
+      "then": "too_fast",
+      "flag": "Speaking too fast",
+      "tip": "Slow down and pause between key points."
+    },
+    {
+      "id": "R2", "source": "transcript", "category": "vocal", "penalty": 15,
+      "if": {"fact": "speaking_rate_wpm", "op": "<", "value": 115},
+      "then": "too_slow",
+      "flag": "Speaking too slow",
+      "tip": "Pick up the pace slightly to sound more confident."
+    },
+    {
+      "id": "R3", "source": "video", "category": "visual", "penalty": 20,
+      "if": {"fact": "eye_contact_pct", "op": "<", "value": 50},
+      "then": "low_eye_contact",
+      "flag": "Inconsistent eye contact",
+      "tip": "Focus more consistently on the camera."
+    },
+    {
+      "id": "R4", "source": "transcript", "category": "vocal", "penalty": 15,
+      "if": {"fact": "fillers_per_min", "op": ">", "value": 4},
+      "then": "too_many_fillers",
+      "flag": "Unprofessional / unconfident language (filler words)",
+      "tip": "Replace 'um', 'uh', 'like', and 'you know' with a short pause."
+    },
+    {
+      "id": "R5", "source": "transcript", "category": "vocal", "penalty": 10,
+      "if": {"fact": "start_delay_s", "op": ">", "value": 3},
+      "then": "slow_start",
+      "flag": "Slow start",
+      "tip": "Use an opening phrase like 'Great question...' to start sooner."
+    },
+    {
+      "id": "R6", "source": "audio", "category": "vocal", "penalty": 15,
+      "if": {"fact": "pitch_std_hz", "op": "<", "value": 20},
+      "then": "monotone",
+      "flag": "Monotone delivery",
+      "tip": "Vary your tone and emphasize key points."
+    },
+    {
+      "id": "R7", "source": "audio", "category": "vocal", "penalty": 10,
+      "if": {"fact": "low_volume_pct", "op": ">", "value": 25},
+      "then": "inconsistent_volume",
+      "flag": "Inconsistent volume",
+      "tip": "Keep your voice steady, especially at the end of sentences."
+    },
+    {
+      "id": "R8", "source": "video", "category": "visual", "penalty": 20,
+      "if": {"fact": "frown_pct", "op": ">", "value": 40},
+      "then": "frowning",
+      "flag": "Unprofessional body language (frowning)",
+      "tip": "Relax your face and smile naturally when greeting and closing."
+    },
+    {
+      "id": "R9", "source": "video", "category": "visual", "penalty": 15,
+      "if": {"fact": "fidget_pct", "op": ">", "value": 30},
+      "then": "fidgeting",
+      "flag": "Excessive fidgeting",
+      "tip": "Rest your hands and keep movements purposeful."
+    },
+    {
+      "id": "R10", "source": "transcript", "category": "structure", "penalty": 40,
+      "if": {"fact": "star_complete", "op": "==", "value": false},
+      "then": "missing_star",
+      "flag": "Missing STAR structure",
+      "tip": "Describe the Situation, the Action you took, and the Result."
+    },
+    {
+      "id": "R11", "source": "engine", "category": "visual", "penalty": 0,
+      "if": {"all": [
+        {"fact": "too_fast", "op": "==", "value": true},
+        {"fact": "fidgeting", "op": "==", "value": true}
+      ]},
+      "then": "appears_nervous",
+      "flag": "Candidate appears nervous",
+      "tip": "Take a breath before answering; slow speech and still hands read as confident."
+    }
+  ]
+}
