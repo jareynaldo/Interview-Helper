@@ -1,0 +1,21 @@
+# Secrets - never commit API keys
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large / generated files
+recordings/*
+!recordings/.gitkeep
+models/*.task
+samples/*.webm
+samples/*.mp4
+samples/*.wav
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

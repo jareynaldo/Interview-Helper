@@ -9,7 +9,7 @@ An expert system that watches and listens to a mock interview answer, measures d
 You need **Python 3.10+** and **FFmpeg** (`brew install ffmpeg` on Mac, `winget install ffmpeg` on Windows).
 
 ```bash
-git clone https://github.com/jareynaldo/Interview-Helper.git
+git clone <repo url>
 cd interview-coach
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
